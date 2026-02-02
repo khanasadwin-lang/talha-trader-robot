@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sun Schedule</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000000;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        thead {
+            background-color: #FF0000;
+            color: white;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background-color: #FFFF00;
+        }
+        .weekend {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <table id="sunTable">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Day</th>
+                <th>Sunrise</th>
+                <th>Sunset</th>
+            </tr>
+        </thead>
+        <tbody>
+            </tbody>
+    </table>
+
+    <script>
+        // Your data stored as an array of objects
+        const scheduleData = [
+            { date: "18 Feb", day: "Wed", rise: "05:21 AM", set: "05:56 PM" },
+            { date: "19 Feb", day: "Thu", rise: "05:20 AM", set: "05:57 PM" },
+            { date: "20 Feb", day: "Fri", rise: "05:19 AM", set: "05:58 PM" },
+            { date: "21 Feb", day: "Sat", rise: "05:18 AM", set: "05:59 PM" },
+            { date: "22 Feb", day: "Sun", rise: "05:17 AM", set: "06:00 PM" },
+            { date: "23 Feb", day: "Mon", rise: "05:16 AM", set: "06:00 PM" },
+            { date: "24 Feb", day: "Tue", rise: "05:15 AM", set: "06:01 PM" },
+            { date: "25 Feb", day: "Wed", rise: "05:14 AM", set: "06:02 PM" },
+            { date: "26 Feb", day: "Thu", rise: "05:13 AM", set: "06:03 PM" },
+            { date: "27 Feb", day: "Fri", rise: "05:12 AM", set: "06:03 PM" },
+            { date: "28 Feb", day: "Sat", rise: "05:11 AM", set: "06:04 PM" },
+            { date: "01 Mar", day: "Sun", rise: "05:10 AM", set: "06:05 PM" },
+            { date: "02 Mar", day: "Mon", rise: "05:09 AM", set: "06:06 PM" },
+            { date: "03 Mar", day: "Tue", rise: "05:07 AM", set: "06:06 PM" },
+            { date: "04 Mar", day: "Wed", rise: "05:06 AM", set: "06:07 PM" },
+            { date: "05 Mar", day: "Thu", rise: "05:05 AM", set: "06:08 PM" },
+            { date: "06 Mar", day: "Fri", rise: "05:04 AM", set: "06:09 PM" },
+            { date: "07 Mar", day: "Sat", rise: "05:03 AM", set: "06:09 PM" },
+            { date: "08 Mar", day: "Sun", rise: "05:02 AM", set: "06:10 PM" },
+            { date: "09 Mar", day: "Mon", rise: "05:00 AM", set: "06:11 PM" },
+            { date: "10 Mar", day: "Tue", rise: "04:59 AM", set: "06:11 PM" },
+            { date: "11 Mar", day: "Wed", rise: "04:58 AM", set: "06:12 PM" },
+            { date: "12 Mar", day: "Thu", rise: "04:57 AM", set: "06:13 PM" },
+            { date: "13 Mar", rise: "04:55 AM", set: "06:14 PM", day: "Fri" },
+            { date: "14 Mar", rise: "04:54 AM", set: "06:14 PM", day: "Sat" },
+            { date: "15 Mar", rise: "04:53 AM", set: "06:15 PM", day: "Sun" },
+            { date: "16 Mar", rise: "04:52 AM", set: "06:16 PM", day: "Mon" },
+            { date: "17 Mar", rise: "04:50 AM", set: "06:16 PM", day: "Tue" },
+            { date: "18 Mar", rise: "04:49 AM", set: "06:17 PM", day: "Wed" },
+            { date: "19 Mar", rise: "04:48 AM", set: "06:18 PM", day: "Thu" }
+        ];
+
+        const tableBody = document.querySelector('#sunTable tbody');
+
+        scheduleData.forEach(item => {
+            const row = document.createElement('tr');
+            
+            // Add a special class for Sundays/Saturdays to make them pop
+            const dayClass = (item.day === "Sun" || item.day === "Sat") ? 'class="weekend"' : '';
+
+            row.innerHTML = `
+                <td>${item.date}</td>
+                <td ${dayClass}>${item.day}</td>
+                <td>${item.rise}</td>
+                <td>${item.set}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+    </script>
+
+</body>
+</html>
